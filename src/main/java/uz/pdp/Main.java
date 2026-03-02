@@ -3,6 +3,7 @@ package uz.pdp;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import uz.pdp.config.BeanConfig;
+import uz.pdp.config.SmsService;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -11,10 +12,9 @@ public class Main {
 
         ApplicationContext context = new AnnotationConfigApplicationContext(BeanConfig.class);
 
-        for (int i = 0; i < 100; i++) {
-            MyService3 myService3 = context.getBean(MyService3.class);
-            myService3.m3();
-        }
+
+        SmsService bean = context.getBean("smsService", SmsService.class);
+        bean.send("Hello World");
     }
 }
 
