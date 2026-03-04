@@ -3,21 +3,17 @@ package uz.pdp.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Scope;
 
 @Configuration
 @ComponentScan(basePackages = "uz.pdp")
 public class BeanConfig {
 
-    @Bean("devSmsService")
-    public SmsService devSmsService() {
-        return new DevSmsServiceImpl();
+    @Bean
+    @Scope(value = "prototype")
+    public Service3 service3() {
+        return new Service3();
     }
-
-    @Bean("smsService")
-    public SmsService smsService() {
-        return new SmsServiceImpl();
-    }
-
 }
 // IOC -> beanlarni boshqarish, DI
 
