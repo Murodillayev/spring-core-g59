@@ -7,14 +7,11 @@ import org.springframework.context.annotation.Scope;
 
 @Configuration
 @ComponentScan(basePackages = "uz.pdp")
-public class BeanConfig {
+public class AppConfig {
 
-    @Bean
-    @Scope(value = "prototype")
-    public Service3 service3() {
-        return new Service3();
-    }
 }
-// IOC -> beanlarni boshqarish, DI
 
-// Bean - dastur tomonidan yaratilgan obekt
+// client -> tomcat -> dispatcherServlet ( / )  -> .. -> controller
+
+// view resolver -> jsp, thymeleaf, velocity, freemaker, ...
+

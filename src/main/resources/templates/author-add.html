@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Muallif qo'shish</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h2>Yangi muallif qo'shish</h2>
+<form th:action="@{/author/add}" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">To'liq ism:</label>
+        <input type="text" name="fullName" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Saqlash</button>
+    <a th:href="@{/author}" class="btn btn-secondary">Orqaga</a>
+</form>
+</body>
+</html>
