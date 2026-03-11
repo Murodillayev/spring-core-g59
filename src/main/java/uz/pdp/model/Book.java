@@ -9,6 +9,9 @@ import uz.pdp.model.base.BaseEntity;
 @NoArgsConstructor
 public class Book extends BaseEntity {
     private String name;
-
-
+    private String imgUrl;
+    private Author author;
+    private String description;
+    private Integer page;
+    private Integer publishYear;
 }

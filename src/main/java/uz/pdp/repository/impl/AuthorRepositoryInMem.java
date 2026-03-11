@@ -20,6 +20,7 @@ public class AuthorRepositoryInMem implements AuthorRepository {
         return AUTHORS.stream().filter(author -> author.getDeleted() == false).collect(Collectors.toList());
     }
 
+
     @Override
     public Optional<Author> findById(String id) {
         return AUTHORS.stream().filter(a -> a.getId().equals(id) && a.getDeleted() == false).findFirst();

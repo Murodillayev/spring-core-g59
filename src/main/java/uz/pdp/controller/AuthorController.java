@@ -10,7 +10,7 @@ import uz.pdp.model.dto.AuthorUpdateDto;
 import uz.pdp.service.AuthorService;
 
 import java.util.List;
-
+// MODEL VIEW CONTROLLER
 @Controller
 @RequestMapping("/author")
 public class AuthorController {

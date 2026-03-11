@@ -1,32 +1,30 @@
 package uz.pdp.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.servlet.ModelAndView;
-import uz.pdp.model.Author;
-import uz.pdp.model.dto.BorrowCreateDto;
+import uz.pdp.model.dto.BookDto;
+import uz.pdp.service.BookService;
+
+import java.util.List;
 
 
 @Controller
 @RequestMapping("/borrow")
 public class BorrowController {
 
+    private final BookService bookService;
 
-    @GetMapping
-    public ModelAndView createPage() {
-
-        // bookService.getAll() -> BookDto[]
-
-        ModelAndView modelAndView = new ModelAndView("borrow-add");
-//        modelAndView.addObject("books", books);
-        return modelAndView;
+    public BorrowController(BookService bookService) {
+        this.bookService = bookService;
     }
 
-    @PostMapping
-    public String create(@ModelAttribute BorrowCreateDto dto) {
-        return null;
+    @GetMapping("/add")
+    public String createPage(Model model) {
+        List<BookDto> books = bookService.getAll();
+        model.addAttribute("books", books);
+        return "borrow-add";
     }
+
 }

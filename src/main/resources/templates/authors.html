@@ -5,25 +5,27 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="container mt-5">
+<div th:replace="~{fragments/navbar :: main-nav('author')}"></div>
 <h2>Mualliflar ro'yxati</h2>
 <a href="/author/add" class="btn btn-primary mb-3">Yangi muallif qo'shish</a>
 
 <table class="table table-bordered">
     <thead>
     <tr>
-        <th>№</th>
+        <th>#</th>
         <th>To'liq ism</th>
         <th>Amallar</th>
     </tr>
     </thead>
     <tbody>
-    <th:block th:each="author, index : ${authors}">
-        <tr>
-            <td th:text="${index + 1}"></td>
-            <td th:text="${author.fullName}"></td>
+    <th:block th:each="a, stat : ${authors}" th:object="${a}">
+        <tr >
+            <td th:text="${stat.count}"></td>
+            <td th:text="*{fullName}"></td>
             <td>
-                <a th:href="@{/author/edit/{id}(id=${author.id})}" class="btn btn-warning btn-sm">Tahrirlash</a>
-                <a th:href="@{/author/delete/{id}(id=${author.id})}"
+                <a th:href="@{/author/edit/{id}(id=*{id})}" class="btn btn-warning btn-sm">Tahrirlash</a>
+<!--                <a th:href="/author/edit/ + ${author.id}" class="btn btn-warning btn-sm">Tahrirlash</a>-->
+                <a th:href="@{/author/delete/{id}(id=*{id})}"
                    class="btn btn-danger btn-sm"
                    onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">O'chirish</a>
             </td>

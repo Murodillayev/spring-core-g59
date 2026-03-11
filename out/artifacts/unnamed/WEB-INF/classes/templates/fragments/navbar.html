@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<nav th:fragment="main-nav(menu)" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Kutubxona</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a th:if="${menu} == 'author'" class="nav-link active"  th:href="@{/author}">Muallif</a>
+          <a th:unless="${menu} == 'author'" class="nav-link"  th:href="@{/author}">Muallif</a>
+        </li>
+        <li class="nav-item">
+          <a th:if="${menu} == 'book'" class="nav-link active" th:href="@{/book}">Kitoblar</a>
+          <a th:unless="${menu} == 'book'" class="nav-link" th:href="@{/book}">Kitoblar</a>
+        </li>
+        <li class="nav-item">
+          <a th:if="${menu} == 'borrow'" class="nav-link active" th:href="@{/borrow}">Ijaralar</a>
+          <a th:unless="${menu} == 'borrow'" class="nav-link" th:href="@{/borrow}">Ijaralar</a>
+        </li>
+        <li class="nav-item">
+          <a th:if="${menu} == 'user'" class="nav-link active" th:href="@{/user}">Foydalanuvchilar</a>
+          <a th:unless="${menu} == 'user'" class="nav-link" th:href="@{/user}">Foydalanuvchilar</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

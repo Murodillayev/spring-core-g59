@@ -1,6 +1,7 @@
 package uz.pdp.service;
 
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import uz.pdp.mapper.AuthorMapper;
 import uz.pdp.model.Author;
 import uz.pdp.model.dto.AuthorCreateDto;
@@ -10,7 +11,7 @@ import uz.pdp.repository.AuthorRepository;
 
 import java.util.List;
 
-@Component
+@Service
 public class AuthorService {
     private final AuthorMapper mapper;
     private final AuthorRepository repository;
