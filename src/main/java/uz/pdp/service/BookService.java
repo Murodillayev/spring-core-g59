@@ -3,6 +3,7 @@ package uz.pdp.service;
 import org.springframework.stereotype.Service;
 import uz.pdp.mapper.BookMapper;
 import uz.pdp.model.Book;
+import uz.pdp.model.dto.BookCreateDto;
 import uz.pdp.model.dto.BookDto;
 import uz.pdp.repository.BookRepository;
 import uz.pdp.validator.BookValidator;
@@ -32,4 +33,9 @@ public class BookService {
         return mapper.toDto(book);
     }
 
+    public BookDto create(BookCreateDto dto) {
+        Book book = mapper.fromDto(dto);
+
+        return mapper.toDto(repository.save(book));
+    }
 }

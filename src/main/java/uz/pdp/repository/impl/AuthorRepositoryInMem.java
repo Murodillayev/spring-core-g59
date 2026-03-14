@@ -16,10 +16,8 @@ public class AuthorRepositoryInMem implements AuthorRepository {
 
     @Override
     public List<Author> findAll() {
-
         return AUTHORS.stream().filter(author -> author.getDeleted() == false).collect(Collectors.toList());
     }
-
 
     @Override
     public Optional<Author> findById(String id) {

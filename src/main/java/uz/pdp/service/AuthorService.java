@@ -1,5 +1,6 @@
 package uz.pdp.service;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import uz.pdp.mapper.AuthorMapper;
@@ -8,6 +9,7 @@ import uz.pdp.model.dto.AuthorCreateDto;
 import uz.pdp.model.dto.AuthorDto;
 import uz.pdp.model.dto.AuthorUpdateDto;
 import uz.pdp.repository.AuthorRepository;
+import uz.pdp.validator.AuthorValidator;
 
 import java.util.List;
 
@@ -15,10 +17,12 @@ import java.util.List;
 public class AuthorService {
     private final AuthorMapper mapper;
     private final AuthorRepository repository;
+    private final AuthorValidator validator;
 
-    public AuthorService(AuthorMapper mapper, AuthorRepository repository) {
+    public AuthorService(AuthorMapper mapper, @Qualifier("authorRepositoryImplWithNamedJdbc") AuthorRepository repository, AuthorValidator validator) {
         this.mapper = mapper;
         this.repository = repository;
+        this.validator = validator;
     }
 
     public List<AuthorDto> getAll() {
@@ -27,9 +31,7 @@ public class AuthorService {
     }
 
     public AuthorDto get(String id) {
-        Author author = repository.findById(id).orElseThrow(
-                () -> new RuntimeException("Author Not Found!")
-        );
+        Author author = validator.existAndGet(id);
         return mapper.toDto(author);
     }
 
@@ -39,19 +41,13 @@ public class AuthorService {
     }
 
     public AuthorDto update(String id, AuthorUpdateDto dto) {
-        Author author = repository.findById(id).orElseThrow(
-                () -> new RuntimeException("Author Not Found!")
-        );
-
+        Author author = validator.existAndGet(id);
         mapper.fromDto(author, dto);
         return mapper.toDto(repository.save(author));
     }
 
     public void delete(String id) {
-        Author author = repository.findById(id).orElseThrow(
-                () -> new RuntimeException("Author Not Found!")
-        );
-
+        Author author = validator.existAndGet(id);
         repository.delete(author);
     }
 }

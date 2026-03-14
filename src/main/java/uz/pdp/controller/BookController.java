@@ -8,8 +8,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uz.pdp.model.Book;
+import uz.pdp.model.dto.AuthorDto;
+import uz.pdp.model.dto.BookCreateDto;
 import uz.pdp.model.dto.BookDto;
 import uz.pdp.model.dto.BorrowCreateDto;
+import uz.pdp.service.AuthorService;
 import uz.pdp.service.BookService;
 
 import java.util.List;
@@ -19,17 +22,28 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BookController {
     private final BookService service;
+    private final AuthorService authorService;
 
     //    @RequestMapping(method = RequestMethod.GET)
     @GetMapping
-    public String createPage(Model model) {
+    public String list(Model model) {
         List<BookDto> books = service.getAll();
         model.addAttribute("books", books);
         return "books";
     }
 
-    @PostMapping
-    public String create(@ModelAttribute BorrowCreateDto dto) {
-        return null;
+    @GetMapping("/add")
+    public String createPage(Model model) {
+        List<AuthorDto> authors = authorService.getAll();
+        model.addAttribute("authors", authors);
+        return "book-add";
     }
+
+    @PostMapping("/add")
+    public String create(@ModelAttribute BookCreateDto dto) {
+        service.create(dto);
+        return "books";
+    }
+
+
 }
