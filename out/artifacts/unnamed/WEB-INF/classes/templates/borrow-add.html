@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+<form action="/book/add" method="post">
+  <div class="mb-3">
+    <label for="bookId" class="form-label">Kitobni tanlang <span class="text-danger">*</span></label>
+    <select id="bookId" name="bookId" class="form-select" required>
+      <option value="" disabled selected>Kitobni tanlang...</option>
+      <th:block th:each="book : ${books}">
+        <option th:value="${book.id}" th:text="${book.name}"></option>
+      </th:block>
+    </select>
+  </div>
+</form>
+
+</body>
+</html>
