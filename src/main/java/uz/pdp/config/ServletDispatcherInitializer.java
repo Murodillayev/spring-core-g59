@@ -1,8 +1,10 @@
 package uz.pdp.config;
 
+import jakarta.servlet.Filter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+import org.springframework.web.filter.DelegatingFilterProxy;
 import org.springframework.web.servlet.support.AbstractDispatcherServletInitializer;
 
 public class ServletDispatcherInitializer extends AbstractDispatcherServletInitializer {
@@ -22,7 +24,6 @@ public class ServletDispatcherInitializer extends AbstractDispatcherServletIniti
     protected String[] getServletMappings() {
         return new String[]{"/"};
     }
-
 
 
 }
