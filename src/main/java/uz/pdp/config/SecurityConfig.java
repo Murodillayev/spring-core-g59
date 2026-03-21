@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -24,15 +25,35 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(
-                auth -> {
-                    auth
-                            .anyRequest()
-                            .authenticated(); // login bolgan bolishi shart degan config
+        http
+                .authorizeHttpRequests(
+                        auth -> {
+                            auth
+                                    .requestMatchers("/login")
+                                    .permitAll()
+                                    .anyRequest()
+                                    .authenticated(); // login bolgan bolishi shart degan config
+                        }
+                );
+
+        http.formLogin(
+                formLoginConfigurer -> {
+                    formLoginConfigurer.loginPage("/login");
+                    formLoginConfigurer.usernameParameter("usern");
+                    formLoginConfigurer.passwordParameter("pass");
+                    formLoginConfigurer.defaultSuccessUrl("/book", true);
+
                 }
         );
 
-        http.formLogin(Customizer.withDefaults());
+        http.logout(
+                logoutConfigurer -> {
+                    logoutConfigurer.logoutUrl("/logout");
+                    logoutConfigurer.logoutSuccessUrl("/login");
+                }
+        );
+
+
         return http.build();
     }
 
@@ -62,7 +83,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new  BCryptPasswordEncoder();
+        return new BCryptPasswordEncoder();
     }
     // admin 123    -> {user, jasjkhsajdkhhj21hjk31}
 }
