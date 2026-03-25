@@ -2,6 +2,8 @@ package uz.pdp.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 import uz.pdp.model.Author;
 import uz.pdp.model.Book;
@@ -15,10 +17,12 @@ import java.util.Optional;
 @Repository
 public class BookRepositoryImpl implements BookRepository {
     private final JdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
     private final AuthorValidator authorValidator;
 
-    public BookRepositoryImpl(JdbcTemplate jdbcTemplate, AuthorValidator authorValidator) {
+    public BookRepositoryImpl(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate, AuthorValidator authorValidator) {
         this.jdbcTemplate = jdbcTemplate;
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
         this.authorValidator = authorValidator;
     }
 
@@ -52,7 +56,34 @@ public class BookRepositoryImpl implements BookRepository {
 
     @Override
     public Book save(Book book) {
-        return null;
+        Optional<Book> byId = findById(book.getId());
+        String sql = byId.isEmpty() ?
+                """
+                insert into book (id, name, img_url, author_id, description, page, publish_year)
+                values (:id, :name, :img_url, :author_id, :description, :page, :publish_year)
+                """
+                :
+                """
+                update book set
+                name = :name, 
+                img_url = :imgUrl, 
+                author_id = :author_id, 
+                description = :description, 
+                page = :page, 
+                publish_year = :publish_year
+                where id = :id
+                """;
+        var params = new MapSqlParameterSource()
+                .addValue("id", book.getId())
+                .addValue("name", book.getName())
+                .addValue("img_url", book.getImgUrl())
+                .addValue("author_id", book.getAuthor().getId())
+                .addValue("description", book.getDescription())
+                .addValue("page", book.getPage())
+                .addValue("publish_year", book.getPublishYear());
+
+        namedParameterJdbcTemplate.update(sql, params);
+        return book;
     }
 
     @Override
