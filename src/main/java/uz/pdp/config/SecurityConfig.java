@@ -3,8 +3,10 @@ package uz.pdp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -32,23 +34,13 @@ public class SecurityConfig {
                         }
                 );
 
-        http.formLogin(
-                formLoginConfigurer -> {
-                    formLoginConfigurer.loginPage("/login");
-                    formLoginConfigurer.usernameParameter("usern");
-                    formLoginConfigurer.passwordParameter("pass");
-                    formLoginConfigurer.defaultSuccessUrl("/book", true);
-
+        http.sessionManagement(
+                session -> {
+                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
                 }
         );
 
-        http.logout(
-                logoutConfigurer -> {
-                    logoutConfigurer.logoutUrl("/logout");
-                    logoutConfigurer.logoutSuccessUrl("/login");
-                }
-        );
-
+        http.httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
@@ -83,3 +75,6 @@ public class SecurityConfig {
     }
     // admin 123    -> {user, jasjkhsajdkhhj21hjk31}
 }
+
+
+// no session -> stateless

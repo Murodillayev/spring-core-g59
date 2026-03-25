@@ -32,6 +32,8 @@ public class BookController {
         return "books";
     }
 
+    // GET http:localhost:8080/book
+
     @GetMapping("/add")
     public String createPage(Model model) {
         List<AuthorDto> authors = authorService.getAll();
@@ -39,11 +41,18 @@ public class BookController {
         return "book-add";
     }
 
+    // GET http:localhost:8080/book/add
+
     @PostMapping("/add")
     public String create(@ModelAttribute BookCreateDto dto) {
         service.create(dto);
         return "books";
     }
+    // IP
+
+    // POST http:localhost:8080/book/add  body{name,imgUrl,...} header{username,parol}
+
+
 
 
 }
