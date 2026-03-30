@@ -50,6 +50,7 @@ public class AuthorController {
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable(name = "id") String id) {
         service.delete(id);
+
         return "redirect:/author";
     }
 
@@ -61,3 +62,6 @@ public class AuthorController {
 
 
 }
+
+
+// navbarda userni fullName mi korinishi kerak

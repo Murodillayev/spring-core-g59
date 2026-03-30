@@ -24,8 +24,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         auth -> {
                             auth
-                                    .requestMatchers("/login","/register")
+                                    .requestMatchers("/main", "/login", "/register")
                                     .permitAll()
+                                    .requestMatchers("/author")
+                                    .hasRole("ADMIN")
                                     .anyRequest()
                                     .authenticated(); // login bolgan bolishi shart degan config
                         }
@@ -60,8 +62,6 @@ public class SecurityConfig {
 }
 
 
-
-
 // no session -> stateless
 
 // security + thymleaf
@@ -69,9 +69,6 @@ public class SecurityConfig {
 // user crud tugasin(majburiy)
 // KUTUBXONACHI ROLDAGI USERLARGA foydalanuvchilar MENU KORINMASIN
 // profile qismini qilish
-
-
-
 
 
 // func1 (per:func1)
@@ -95,7 +92,6 @@ public class SecurityConfig {
 // user_per( user2, p2)
 // user_per( user2, p3)
 // user_per( user2, p4)
-
 
 
 // user1 MANAGER

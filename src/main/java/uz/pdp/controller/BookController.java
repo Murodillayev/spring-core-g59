@@ -3,6 +3,11 @@ package uz.pdp.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +34,16 @@ public class BookController {
     public String list(Model model) {
         List<BookDto> books = service.getAll();
         model.addAttribute("books", books);
+
+
+        SecurityContext context = SecurityContextHolder.getContext();
+        Authentication authentication = context.getAuthentication();
+        UserDetails sessionUser = (UserDetails) authentication.getPrincipal();
+        System.out.println("sessionUser: " + sessionUser.toString());
+        System.out.println("username: " + sessionUser.getUsername());
+        System.out.println("role: " + sessionUser.getAuthorities());
+
+        System.out.println();
         return "books";
     }
 
@@ -51,8 +66,6 @@ public class BookController {
     // IP
 
     // POST http:localhost:8080/book/add  body{name,imgUrl,...} header{username,parol}
-
-
 
 
 }

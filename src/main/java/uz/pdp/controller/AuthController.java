@@ -34,6 +34,8 @@ public class AuthController {
 
     @PostMapping("/register")
     public String register(@ModelAttribute AuthUserRegisterDto dto) {
+
+
         authUserService.register(dto);
         return "redirect:/login";
     }
