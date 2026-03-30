@@ -1,25 +1,22 @@
 package uz.pdp.config;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-
-import java.util.Collections;
+import uz.pdp.service.AuthUserService;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    @Autowired
+    private AuthUserService authUserService;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -27,54 +24,83 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         auth -> {
                             auth
-                                    .requestMatchers("/login")
+                                    .requestMatchers("/login","/register")
                                     .permitAll()
                                     .anyRequest()
                                     .authenticated(); // login bolgan bolishi shart degan config
                         }
                 );
 
-        http.sessionManagement(
-                session -> {
-                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+        http.userDetailsService(authUserService);
+
+        http.formLogin(
+                formLoginConfigurer -> {
+                    formLoginConfigurer.loginPage("/login");
+                    formLoginConfigurer.usernameParameter("usern");
+                    formLoginConfigurer.passwordParameter("pass");
+                    formLoginConfigurer.defaultSuccessUrl("/book", true);
+
                 }
         );
 
-        http.httpBasic(Customizer.withDefaults());
+        http.logout(
+                logoutConfigurer -> {
+                    logoutConfigurer.logoutUrl("/logout");
+                    logoutConfigurer.logoutSuccessUrl("/login");
+                }
+        );
 
         return http.build();
     }
-
-
-    @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
-        UserDetails user = new User("admin", passwordEncoder.encode("123"), Collections.emptyList());
-        UserDetails user2 = new User("user1", passwordEncoder.encode("123"), Collections.emptyList());
-        UserDetails user3 = new User("user2", passwordEncoder.encode("123"), Collections.emptyList());
-        UserDetails user4 = new User("user3", passwordEncoder.encode("123"), Collections.emptyList());
-        return new InMemoryUserDetailsManager(user, user2, user3, user4);
-    }
-//    @Bean
-//    public UserDetailsService userDetailsService() {
-//
-//        UserDetails user = new User("admin", "123", Collections.emptyList());
-//        UserDetails user2 = new User("user1", "123", Collections.emptyList());
-//        UserDetails user3 = new User("user2", "123", Collections.emptyList());
-//        UserDetails user4 = new User("user3","123", Collections.emptyList());
-//        return new InMemoryUserDetailsManager(user, user2, user3, user4);
-//    }
-
-//    @Bean
-//    public PasswordEncoder passwordEncoder() {
-//        return NoOpPasswordEncoder.getInstance();
-//    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-    // admin 123    -> {user, jasjkhsajdkhhj21hjk31}
 }
 
 
+
+
 // no session -> stateless
+
+// security + thymleaf
+
+// user crud tugasin(majburiy)
+// KUTUBXONACHI ROLDAGI USERLARGA foydalanuvchilar MENU KORINMASIN
+// profile qismini qilish
+
+
+
+
+
+// func1 (per:func1)
+// func2 (per:func2)
+// func3  (per:func3)
+// func4  (per:func4)
+// func5   (per:func5)
+
+// funct1234
+// funct123
+// funct12
+
+// Role entity  (MANAGER)
+// Permission enum (P1,P2,P3,P4)
+
+// user_per( user1, p1)
+// user_per( user1, p2)
+// user_per( user1, p3)
+// user_per( user1, p4)
+// user_per( user2, p1)
+// user_per( user2, p2)
+// user_per( user2, p3)
+// user_per( user2, p4)
+
+
+
+// user1 MANAGER
+// user2 MANAGER
+// user3 MANAGER
+// user4 MANAGER
+
+
