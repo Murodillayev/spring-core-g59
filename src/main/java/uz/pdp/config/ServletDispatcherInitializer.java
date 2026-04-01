@@ -1,6 +1,8 @@
 package uz.pdp.config;
 
 import jakarta.servlet.Filter;
+import jakarta.servlet.MultipartConfigElement;
+import jakarta.servlet.ServletRegistration;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
@@ -26,4 +28,11 @@ public class ServletDispatcherInitializer extends AbstractDispatcherServletIniti
     }
 
 
+    @Override
+    protected void customizeRegistration(ServletRegistration.Dynamic registration) {
+
+        MultipartConfigElement multipartConfigElement = new MultipartConfigElement("");
+        registration.setMultipartConfig(multipartConfigElement);
+
+    }
 }

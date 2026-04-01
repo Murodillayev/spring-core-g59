@@ -5,15 +5,12 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
-import org.springframework.web.servlet.LocaleResolver;
-import org.springframework.web.servlet.i18n.CookieLocaleResolver;
-import org.thymeleaf.extras.springsecurity6.dialect.SpringSecurityDialect;
+import org.springframework.web.multipart.MultipartResolver;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 import org.thymeleaf.templatemode.TemplateMode;
-
-import java.util.Locale;
 
 @Configuration
 public class WebConfig {
@@ -40,7 +37,6 @@ public class WebConfig {
         templateEngine.setTemplateResolver(templateResolver());
 //        templateEngine.setMessageSource(messageSource());
         templateEngine.setEnableSpringELCompiler(true);
-        templateEngine.addDialect(new SpringSecurityDialect());
         return templateEngine;
     }
 
@@ -60,5 +56,12 @@ public class WebConfig {
         messageSource.setDefaultEncoding("UTF-8");
         return messageSource;
     }
+
+
+    @Bean
+    public MultipartResolver multipartResolver() {
+        return new StandardServletMultipartResolver();
+    }
+
 
 }
