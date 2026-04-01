@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+    <input type="file" name="file">
+    <button type="submit">upload</button>
+</form>
+
+<form th:action="@{/uploads}" method="post" enctype="multipart/form-data">
+    <input type="file" multiple="multiple" name="files">
+    <button type="submit">upload</button>
+</form>
+
+<form th:action="@{/upload-in-dto}" method="post" enctype="multipart/form-data">
+    <label for="name">Ism</label>
+    <input type="text" id="name" name="name">
+
+    <label for="rasm">Rasm</label>
+    <input type="file" id="rasm" multiple="multiple" name="img">
+    <button type="submit">upload</button>
+</form>
+
+</body>
+</html>
+
