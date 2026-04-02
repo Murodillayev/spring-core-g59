@@ -1,6 +1,7 @@
 package uz.pdp;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -82,6 +83,14 @@ public class FileController {
     public String testPathVar(@PathVariable(name = "id") String id, @RequestParam(name = "param") String name) {
         System.out.println(id);
         return "file-upload";
+    }
+
+    @GetMapping("/img")
+    public String imagePage(Model model) {
+        String img = "http://localhost:9090/file/Screenshot 2026-03-26 at 18.06.45.png";
+
+        model.addAttribute("img", img);
+        return "test";
     }
 
 
