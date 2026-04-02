@@ -7,13 +7,20 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 import org.springframework.web.multipart.MultipartResolver;
 import org.springframework.web.multipart.support.StandardServletMultipartResolver;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 import org.thymeleaf.templatemode.TemplateMode;
+import uz.pdp.MyInterceptor;
+
+import java.util.Map;
 
 @Configuration
-public class WebConfig {
+@EnableWebMvc
+public class WebConfig implements WebMvcConfigurer {
 
     private final ApplicationContext applicationContext;
 
@@ -64,4 +71,10 @@ public class WebConfig {
     }
 
 
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+
+        MyInterceptor interceptor = new MyInterceptor();
+        registry.addInterceptor(interceptor);
+    }
 }
